@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - International Islamic University Chittagong (IIUC)</title>
+    <meta name="description" content="IIUC Admin Dashboard - Manage students, faculty, courses, and more.">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="admin-logo">
+            <a href="index.html" class="logo" style="gap: 10px;">
+                <div class="logo-img" style="width: 40px; height: 40px; font-size: 16px;">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="logo-text" style="font-size: 16px;">
+                    IIUC
+                    <span style="font-size: 10px;">Admin Panel</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="admin-user">
+            <div style="text-align: right; margin-right: 15px;">
+                <h4 style="font-size: 14px; margin-bottom: 2px;">Admin User</h4>
+                <p style="font-size: 12px; color: var(--text-light);">Administrator</p>
+            </div>
+            <div class="admin-avatar">A</div>
+        </div>
+    </header>
+
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+        <nav class="sidebar-menu">
+            <ul>
+                <li><a href="#" class="active" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" data-page="students"><i class="fas fa-user-graduate"></i> Students</a></li>
+                <li><a href="#" data-page="faculty"><i class="fas fa-chalkboard-teacher"></i> Faculty</a></li>
+                <li><a href="#" data-page="courses"><i class="fas fa-book"></i> Courses</a></li>
+                <li><a href="#" data-page="admissions"><i class="fas fa-user-plus"></i> Admissions</a></li>
+                <li><a href="#" data-page="news"><i class="fas fa-newspaper"></i> News & Events</a></li>
+                <li><a href="#" data-page="reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                <li><a href="#" data-page="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Admin Main Content -->
+    <main class="admin-main">
+        <!-- Dashboard Page -->
+        <div class="admin-page active" id="dashboard">
+            <div class="dashboard-header">
+                <h1>Dashboard Overview</h1>
+                <p>Welcome back! Here's what's happening at IIUC today.</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 data-value="5234">0</h3>
+                        <p>Total Students</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 data-value="156">0</h3>
+                        <p>Faculty Members</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 data-value="234">0</h3>
+                        <p>New Admissions</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 data-value="48">0</h3>
+                        <p>Active Courses</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts and Activity -->
+            <div class="admin-cards">
+                <div class="admin-card">
+                    <h3>Student Enrollment</h3>
+                    <div class="chart-container">
+                        <!-- Chart will be rendered by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="admin-card">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon blue">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>New student admitted</h4>
+                                <p>Ahmed Khan - B.Sc. in CSE</p>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon green">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Course registration completed</h4>
+                                <p>45 students registered for Spring 2025</p>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon orange">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>New faculty joined</h4>
+                                <p>Dr. Sarah Ahmed - Department of EEE</p>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon blue">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Event scheduled</h4>
+                                <p>Annual Tech Fest 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Students Page -->
+        <div class="admin-page" id="students">
+            <div class="dashboard-header">
+                <h1>Student Management</h1>
+                <p>View and manage all registered students</p>
+            </div>
+            
+            <div class="admin-card" style="margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0; padding: 0; border: none;">All Students</h3>
+                    <input type="text" id="adminSearch" placeholder="Search students..." style="padding: 10px 15px; border: 1px solid var(--gray); border-radius: 5px; width: 250px;">
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Program</th>
+                            <th>Year</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>STU-001</td>
+                            <td>Ahmed Khan</td>
+                            <td>B.Sc. in CSE</td>
+                            <td>3rd Year</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>STU-002</td>
+                            <td>Fatima Rahman</td>
+                            <td>BBA</td>
+                            <td>2nd Year</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>STU-003</td>
+                            <td>Mohammad Ali</td>
+                            <td>B.Sc. in EEE</td>
+                            <td>4th Year</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>STU-004</td>
+                            <td>Aisha Begum</td>
+                            <td>LLB</td>
+                            <td>1st Year</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>STU-005</td>
+                            <td>Hassan Mahmud</td>
+                            <td>MBA</td>
+                            <td>2nd Year</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Faculty Page -->
+        <div class="admin-page" id="faculty">
+            <div class="dashboard-header">
+                <h1>Faculty Management</h1>
+                <p>Manage faculty members and their details</p>
+            </div>
+            
+            <div class="admin-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0; padding: 0; border: none;">All Faculty Members</h3>
+                    <button style="padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                        <i class="fas fa-plus"></i> Add Faculty
+                    </button>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Position</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>FAC-001</td>
+                            <td>Dr. Mohammad Hasan</td>
+                            <td>CSE</td>
+                            <td>Professor</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>FAC-002</td>
+                            <td>Dr. Sarah Ahmed</td>
+                            <td>EEE</td>
+                            <td>Associate Professor</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>FAC-003</td>
+                            <td>Dr. Rahman Khan</td>
+                            <td>Business</td>
+                            <td>Professor</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>FAC-004</td>
+                            <td>Dr. Fatima Begum</td>
+                            <td>English</td>
+                            <td>Assistant Professor</td>
+                            <td><span class="status pending">On Leave</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Courses Page -->
+        <div class="admin-page" id="courses">
+            <div class="dashboard-header">
+                <h1>Course Management</h1>
+                <p>Manage all academic courses</p>
+            </div>
+            
+            <div class="admin-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0; padding: 0; border: none;">All Courses</h3>
+                    <button style="padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                        <i class="fas fa-plus"></i> Add Course
+                    </button>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Course Name</th>
+                            <th>Department</th>
+                            <th>Credits</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CSE-101</td>
+                            <td>Introduction to Programming</td>
+                            <td>CSE</td>
+                            <td>4</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>EEE-201</td>
+                            <td>Digital Logic Design</td>
+                            <td>EEE</td>
+                            <td>4</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>BBA-301</td>
+                            <td>Financial Management</td>
+                            <td>Business</td>
+                            <td>3</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Admissions Page -->
+        <div class="admin-page" id="admissions">
+            <div class="dashboard-header">
+                <h1>Admission Applications</h1>
+                <p>Review and manage admission applications</p>
+            </div>
+            
+            <div class="stats-grid" style="margin-bottom: 30px;">
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>45</h3>
+                        <p>Pending Applications</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>189</h3>
+                        <p>Approved</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Rejected</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-card">
+                <h3>Recent Applications</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>App No.</th>
+                            <th>Applicant Name</th>
+                            <th>Program</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>APP-001</td>
+                            <td>Karim Hussain</td>
+                            <td>B.Sc. in CSE</td>
+                            <td>Jan 15, 2025</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn edit"><i class="fas fa-check"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-times"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>APP-002</td>
+                            <td>Nazia Akter</td>
+                            <td>BBA</td>
+                            <td>Jan 14, 2025</td>
+                            <td><span class="status active">Approved</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn edit"><i class="fas fa-check"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-times"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>APP-003</td>
+                            <td>Rashid Ahmed</td>
+                            <td>LLB</td>
+                            <td>Jan 13, 2025</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn edit"><i class="fas fa-check"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-times"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- News Page -->
+        <div class="admin-page" id="news">
+            <div class="dashboard-header">
+                <h1>News & Events</h1>
+                <p>Manage news articles and events</p>
+            </div>
+            
+            <div class="admin-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0; padding: 0; border: none;">All News & Events</h3>
+                    <button style="padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                        <i class="fas fa-plus"></i> Add News
+                    </button>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>NEWS-001</td>
+                            <td>Annual Tech Fest 2025 Announced</td>
+                            <td>Event</td>
+                            <td>Jan 15, 2025</td>
+                            <td><span class="status active">Published</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>NEWS-002</td>
+                            <td>New Engineering Lab Inaugurated</td>
+                            <td>News</td>
+                            <td>Jan 10, 2025</td>
+                            <td><span class="status active">Published</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div class="admin-page" id="reports">
+            <div class="dashboard-header">
+                <h1>Reports & Analytics</h1>
+                <p>View detailed reports and analytics</p>
+            </div>
+            
+            <div class="admin-cards">
+                <div class="admin-card">
+                    <h3>Student Performance</h3>
+                    <div class="chart-container">
+                        <!-- Chart will be rendered by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="admin-card">
+                    <h3>Department Distribution</h3>
+                    <div class="chart-container">
+                        <!-- Chart will be rendered by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div class="admin-page" id="settings">
+            <div class="dashboard-header">
+                <h1>Settings</h1>
+                <p>Manage system settings</p>
+            </div>
+            
+            <div class="admin-card">
+                <h3>General Settings</h3>
+                <form style="max-width: 500px;">
+                    <div class="form-group">
+                        <label>University Name</label>
+                        <input type="text" value="International Islamic University Chittagong" style="width: 100%; padding: 12px; border: 1px solid var(--gray); border-radius: 5px;">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" value="info@iiuc.ac.bd" style="width: 100%; padding: 12px; border: 1px solid var(--gray); border-radius: 5px;">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Current Semester</label>
+                        <select style="width: 100%; padding: 12px; border: 1px solid var(--gray); border-radius: 5px;">
+                            <option>Spring 2025</option>
+                            <option>Fall 2024</option>
+                        </select>
+                    </div>
+                    
+                    <button type="button" style="padding: 12px 30px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                        Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+
